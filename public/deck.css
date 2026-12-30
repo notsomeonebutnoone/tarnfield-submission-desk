@@ -1,0 +1,20 @@
+* { box-sizing: border-box; }
+html { scroll-snap-type: y mandatory; }
+body { margin: 0; font-family: Inter, system-ui, sans-serif; color: #15202b; background: #0e2a48; }
+.slide { height: 100vh; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: center; padding: 6vh 9vw; background: #fff; border-bottom: 1px solid #e3e8ee; position: relative; }
+.slide:first-child { background: #12355b; color: #fff; }
+.slide footer { position: absolute; bottom: 3vh; left: 9vw; font-size: .9rem; color: #7b8794; }
+.kicker { text-transform: uppercase; letter-spacing: .08em; font-size: .9rem; opacity: .75; }
+h1 { font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: 1.08; margin: .4rem 0 1rem; letter-spacing: -.02em; max-width: 18ch; }
+h2 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); margin: 0 0 2rem; letter-spacing: -.02em; }
+p { font-size: 1.35rem; max-width: 60ch; }
+.big3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.big3 b { display: block; font-size: clamp(2.2rem, 4vw, 3.6rem); color: #12355b; letter-spacing: -.02em; }
+.big3 span { font-size: 1.15rem; color: #4a5866; }
+.note { color: #7b8794; font-size: 1.05rem; margin-top: 2.5rem; }
+.steps, .list { font-size: 1.35rem; line-height: 1.5; max-width: 62ch; }
+.steps li, .list li { margin: .5rem 0; }
+.who { border-collapse: collapse; font-size: 1.2rem; width: 100%; max-width: 1000px; }
+.who th, .who td { text-align: left; padding: .8rem 1rem; border-bottom: 1px solid #e3e8ee; }
+.who th { color: #7b8794; font-size: .9rem; text-transform: uppercase; letter-spacing: .05em; }
+.who td:first-child { font-weight: 600; }
