@@ -1,0 +1,95 @@
+[
+  {
+    "id": "delmar-print-works",
+    "insured": "Delmar Print Works LLC",
+    "broker_tier": "preferred",
+    "expected": {
+      "recommendation": "quote",
+      "authority": "underwriter",
+      "missing": [],
+      "tiv": 8400000
+    }
+  },
+  {
+    "id": "harbor-ridge-cold-storage",
+    "insured": "Harbor Ridge Cold Storage Inc.",
+    "broker_tier": "standard",
+    "expected": {
+      "recommendation": "refer",
+      "authority": "senior",
+      "missing": [],
+      "tiv": 23500000
+    }
+  },
+  {
+    "id": "blue-mesa-fireworks",
+    "insured": "Blue Mesa Fireworks Supply LLC",
+    "broker_tier": "standard",
+    "expected": {
+      "recommendation": "decline",
+      "authority": "underwriter",
+      "missing": [],
+      "tiv": 4600000
+    }
+  },
+  {
+    "id": "kestrel-auto-body",
+    "insured": "Kestrel Auto Body & Collision",
+    "broker_tier": "preferred",
+    "expected": {
+      "recommendation": "request_info",
+      "authority": "underwriter",
+      "missing": [
+        "loss_runs",
+        "sprinkler"
+      ],
+      "tiv": 2900000
+    }
+  },
+  {
+    "id": "northgate-medical-office-park",
+    "insured": "Northgate Medical Office Park LP",
+    "broker_tier": "preferred",
+    "expected": {
+      "recommendation": "refer",
+      "authority": "cuo",
+      "missing": [],
+      "tiv": 61800000
+    }
+  },
+  {
+    "id": "lakeview-senior-living",
+    "insured": "Lakeview Senior Living of Grand Rapids LLC",
+    "broker_tier": "standard",
+    "expected": {
+      "recommendation": "refer",
+      "authority": "senior",
+      "missing": [],
+      "tiv": 14000000
+    }
+  },
+  {
+    "id": "gulf-breeze-restaurant-group",
+    "insured": "Gulf Breeze Restaurant Group Inc.",
+    "broker_tier": "new",
+    "expected": {
+      "recommendation": "decline",
+      "authority": "underwriter",
+      "missing": [],
+      "tiv": 8650000
+    }
+  },
+  {
+    "id": "ironline-metal-fabrication",
+    "insured": "Ironline Metal Fabrication Co.",
+    "broker_tier": "preferred",
+    "expected": {
+      "recommendation": "request_info",
+      "authority": "senior",
+      "missing": [
+        "building_details"
+      ],
+      "tiv": 6100000
+    }
+  }
+]

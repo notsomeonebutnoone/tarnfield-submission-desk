@@ -1,0 +1,56 @@
+{
+  "version": "2026-Q4.1",
+  "effective": "2026-10-01",
+  "approved_by": "Chief Underwriting Officer",
+  "note": "Demo stand-in for Tarnfield's 22-page appetite guide. The real entries were not shared, so these are assumptions (see README).",
+  "authority": [
+    { "role": "underwriter", "label": "Underwriter", "max_tiv": 10000000 },
+    { "role": "senior", "label": "Senior underwriter", "max_tiv": 50000000 },
+    { "role": "cuo", "label": "Chief Underwriting Officer", "max_tiv": 100000000 }
+  ],
+  "max_account_tiv": 100000000,
+  "territory": {
+    "accepted": ["OH", "IN", "MI", "IL", "WI", "MN", "IA", "MO", "KY", "TN", "PA", "NC", "GA", "TX"],
+    "refer": ["SC", "VA", "AL"],
+    "declined": ["FL", "LA", "HI", "AK", "CA"],
+    "notes": {
+      "FL": "Property out of appetite statewide (named-storm aggregation).",
+      "LA": "Property out of appetite statewide (named-storm aggregation).",
+      "CA": "Property out of appetite (earthquake and wildfire aggregation).",
+      "TX": "Accepted inland only. Tier 1 coastal counties are declined."
+    },
+    "tx_tier1_zip_prefixes": ["773", "774", "775", "783", "784", "785"]
+  },
+  "classes": [
+    { "id": "CLS-PRINT", "match": ["print", "bindery", "packaging insert"], "status": "accepted", "label": "Printing and publishing" },
+    { "id": "CLS-METALFAB", "match": ["metal fabrication", "structural steel", "welding", "machine shop"], "status": "accepted", "label": "Metal fabrication" },
+    { "id": "CLS-AUTOBODY", "match": ["collision", "auto body", "refinishing"], "status": "accepted", "label": "Auto body and collision repair", "conditions": "Spray booths must be listed and protected by a fixed suppression system." },
+    { "id": "CLS-OFFICE", "match": ["medical office", "office building", "lessor"], "status": "accepted", "label": "Office and medical office (lessor's risk)" },
+    { "id": "CLS-WAREHOUSE", "match": ["dry warehouse", "distribution center", "warehousing"], "status": "accepted", "label": "Dry warehousing" },
+    { "id": "CLS-COLDSTORE", "match": ["refrigerated", "cold storage", "freezer", "ammonia"], "status": "refer", "label": "Refrigerated warehousing (ammonia systems)" },
+    { "id": "CLS-SENIOR", "match": ["assisted living", "senior living", "memory care", "nursing"], "status": "refer", "label": "Habitational: senior and assisted living" },
+    { "id": "CLS-REST", "match": ["restaurant", "bar", "tavern"], "status": "refer", "label": "Restaurants and bars", "conditions": "Liquor over 40% of sales is declined." },
+    { "id": "CLS-FIREWORKS", "match": ["firework", "explosive", "pyrotechnic", "ammunition"], "status": "declined", "label": "Fireworks and explosives" },
+    { "id": "CLS-CANNABIS", "match": ["cannabis", "marijuana", "dispensary"], "status": "declined", "label": "Cannabis" },
+    { "id": "CLS-WASTE", "match": ["recycling", "waste", "landfill", "salvage"], "status": "declined", "label": "Waste, recycling and salvage" }
+  ],
+  "building_rules": [
+    { "id": "BLD-AGE", "text": "Buildings built before 1940 are referred unless roof, electrical, plumbing and heating were all updated in the last 20 years.", "status": "refer" },
+    { "id": "BLD-FRAME", "text": "Frame buildings with location TIV over $5M are referred.", "status": "refer" },
+    { "id": "BLD-SPRINK", "text": "Unsprinklered locations with TIV over $10M are referred.", "status": "refer" },
+    { "id": "BLD-PC", "text": "Protection class 9 or 10 is declined.", "status": "declined" }
+  ],
+  "loss_rules": [
+    { "id": "LOSS-LARGE", "text": "Any single loss over $250,000 incurred in the last 5 years is referred.", "status": "refer", "threshold": 250000 },
+    { "id": "LOSS-FREQ", "text": "More than 3 property claims in 5 years is referred.", "status": "refer", "max_property_claims": 3 },
+    { "id": "LOSS-SUIT", "text": "Any open GL claim in litigation is referred.", "status": "refer" },
+    { "id": "LOSS-CAT", "text": "Named-storm losses in the last 5 years are noted for the underwriter.", "status": "note" }
+  ],
+  "required_information": [
+    { "id": "REQ-APP", "label": "Signed application or equivalent applicant details" },
+    { "id": "REQ-SOV", "label": "Statement of values with construction, year built, sprinklers and values for every location" },
+    { "id": "REQ-LOSS", "label": "Five years of currently valued loss runs (valued within 90 days)" },
+    { "id": "REQ-EFF", "label": "Proposed effective date" },
+    { "id": "REQ-LIMITS", "label": "Requested GL limits and property deductible" }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "from": "Jolene Hart <jhart@showmecommercial.example>",
+  "to": "submissions@tarnfield.example",
+  "subject": "New submission: Blue Mesa Fireworks Supply LLC, eff. 2027-03-01",
+  "receivedHoursAgo": 8,
+  "sampleDate": "2026-12-30T01:15:55.794Z",
+  "body": "Hi there,\n\nNew business for Blue Mesa Fireworks Supply, 3/1 effective. Clean loss history for five years. App, SOV and loss runs attached.\n\nThank you,\nJolene Hart\nShow-Me Commercial Agency",
+  "attachments": [
+    "application.pdf",
+    "statement-of-values.xlsx",
+    "loss-runs.pdf"
+  ]
+}

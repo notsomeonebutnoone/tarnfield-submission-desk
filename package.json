@@ -1,0 +1,30 @@
+{
+  "name": "tarnfield-submission-desk",
+  "version": "1.0.0",
+  "description": "Agent-prepared submission intake and underwriting triage for Tarnfield Commercial Insurance (fictional client)",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "samples": "node scripts/make-samples.js",
+    "test": "node --test test/*.test.js",
+    "eval": "node src/evals.js",
+    "demo:offline": "DATA_DIR=var-offline node scripts/offline-demo.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "express": "^5.3.0",
+    "fflate": "^0.8.4",
+    "lucide-static": "^1.97.0",
+    "multer": "^2.5.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "exceljs": "^4.4.0",
+    "pdfkit": "^0.21.0"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}
