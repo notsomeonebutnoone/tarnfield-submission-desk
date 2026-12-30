@@ -1,0 +1,7 @@
+[
+  { "id": "priya", "name": "Priya Nair", "role": "assistant", "title": "Underwriting assistant" },
+  { "id": "marcus", "name": "Marcus Lee", "role": "underwriter", "title": "Underwriter (to $10M TIV)" },
+  { "id": "elena", "name": "Elena Ruiz", "role": "senior", "title": "Senior underwriter (to $50M TIV)" },
+  { "id": "robert", "name": "Robert Hale", "role": "cuo", "title": "Chief Underwriting Officer" },
+  { "id": "grace", "name": "Grace Okafor", "role": "compliance", "title": "Compliance lead" }
+]

@@ -1,0 +1,6 @@
+[
+  { "date": "2026-12-30", "component": "Appetite guide", "version": "2026-Q4.1", "change": "Demo stand-in for the 22-page guide: classes, territory, building, loss and completeness rules; authority bands $10M / $50M / CUO as stated by the client.", "tested": "Agent tests", "approved_by": "Pending: Chief Underwriting Officer" },
+  { "date": "2026-12-30", "component": "Intake agent", "version": "intake-v3", "change": "Evidence excerpt required for every key field; broker statements recorded separately from document facts.", "tested": "Agent tests", "approved_by": "Pending: Head of Underwriting Operations, Compliance lead" },
+  { "date": "2026-12-30", "component": "Analyst agent", "version": "analyst-v4", "change": "Missing information comes before refer; must flag any disagreement with the guide outcome.", "tested": "Agent tests", "approved_by": "Pending: Chief Underwriting Officer, Compliance lead" },
+  { "date": "2026-12-30", "component": "Broker email agent", "version": "broker-v2", "change": "Decline notes give the reason without internal rule ids; never promises terms.", "tested": "Agent tests", "approved_by": "Pending: Head of Underwriting Operations" }
+]
