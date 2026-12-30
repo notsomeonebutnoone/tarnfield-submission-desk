@@ -1,0 +1,23 @@
+# One-click deploy on Render: New > Blueprint > pick this repo.
+# The disk keeps submissions and the audit log across restarts (Starter plan).
+services:
+  - type: web
+    name: tarnfield-submission-desk
+    runtime: node
+    plan: starter
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: BASIC_AUTH
+        sync: false
+      - key: DATA_DIR
+        value: /var/data
+      - key: NODE_VERSION
+        value: "22"
+    disk:
+      name: desk-data
+      mountPath: /var/data
+      sizeGB: 1
