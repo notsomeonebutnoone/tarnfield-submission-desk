@@ -1,20 +1,38 @@
+/* Presentation slides: monochrome, square, one idea per slide. */
+:root {
+  --paper: #efefef;
+  --ink: #232323;
+  --ink-2: #5b5b5b;
+  --ink-3: #8a8a8a;
+  --dark: #232323;
+  --dark-card: #313131;
+  --on-dark: #f4f4f4;
+  --line: #d6d6d6;
+  --green: #1eae60;
+}
 * { box-sizing: border-box; }
-html { scroll-snap-type: y mandatory; }
-body { margin: 0; font-family: Inter, system-ui, sans-serif; color: #15202b; background: #0e2a48; }
-.slide { height: 100vh; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: center; padding: 6vh 9vw; background: #fff; border-bottom: 1px solid #e3e8ee; position: relative; }
-.slide:first-child { background: #12355b; color: #fff; }
-.slide footer { position: absolute; bottom: 3vh; left: 9vw; font-size: .9rem; color: #7b8794; }
-.kicker { text-transform: uppercase; letter-spacing: .08em; font-size: .9rem; opacity: .75; }
-h1 { font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: 1.08; margin: .4rem 0 1rem; letter-spacing: -.02em; max-width: 18ch; }
-h2 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); margin: 0 0 2rem; letter-spacing: -.02em; }
-p { font-size: 1.35rem; max-width: 60ch; }
-.big3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
-.big3 b { display: block; font-size: clamp(2.2rem, 4vw, 3.6rem); color: #12355b; letter-spacing: -.02em; }
-.big3 span { font-size: 1.15rem; color: #4a5866; }
-.note { color: #7b8794; font-size: 1.05rem; margin-top: 2.5rem; }
-.steps, .list { font-size: 1.35rem; line-height: 1.5; max-width: 62ch; }
-.steps li, .list li { margin: .5rem 0; }
-.who { border-collapse: collapse; font-size: 1.2rem; width: 100%; max-width: 1000px; }
-.who th, .who td { text-align: left; padding: .8rem 1rem; border-bottom: 1px solid #e3e8ee; }
-.who th { color: #7b8794; font-size: .9rem; text-transform: uppercase; letter-spacing: .05em; }
+html { scroll-snap-type: y mandatory; -webkit-font-smoothing: antialiased; }
+body { margin: 0; font-family: "Geist", ui-sans-serif, system-ui, sans-serif; color: var(--ink); background: var(--dark); }
+.slide { height: 100vh; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: center; padding: 7vh 9vw; background: var(--paper); position: relative; }
+.slide:first-child, .slide:last-child { background: var(--dark); color: var(--on-dark); }
+.slide footer { position: absolute; bottom: 4vh; left: 9vw; right: 9vw; font-size: .85rem; color: var(--ink-3); display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+.kicker { display: inline-flex; align-items: center; gap: .5rem; height: 28px; padding: 0 .7rem; border: 1px solid currentColor; text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; font-weight: 600; opacity: .7; margin: 0; }
+.kicker::before { content: ""; width: 6px; height: 6px; background: var(--green); }
+h1 { font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1.05; margin: 1.4rem 0 1.2rem; letter-spacing: -.03em; font-weight: 700; max-width: 17ch; text-wrap: balance; }
+h2 { font-size: clamp(1.9rem, 3.2vw, 2.9rem); line-height: 1.1; margin: 0 0 2.4rem; letter-spacing: -.03em; font-weight: 700; text-wrap: balance; }
+p { font-size: 1.3rem; line-height: 1.45; max-width: 58ch; color: inherit; }
+.slide:first-child p:not(.kicker) { color: #b9b9b9; }
+.big3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--ink); }
+.big3 > div { padding: 1.6rem 1.6rem 0 0; }
+.big3 > div + div { padding-left: 1.6rem; border-left: 1px solid var(--line); }
+.big3 b { display: block; font-size: clamp(2.4rem, 4.2vw, 3.8rem); letter-spacing: -.03em; line-height: 1; margin-bottom: .8rem; font-variant-numeric: tabular-nums; }
+.big3 span { font-size: 1.1rem; color: var(--ink-2); line-height: 1.4; }
+.note { color: var(--ink-3); font-size: 1rem; margin-top: 2.6rem; }
+.steps, .list { font-size: 1.3rem; line-height: 1.5; max-width: 62ch; padding-left: 1.4rem; margin: 0; }
+.steps li, .list li { margin: .6rem 0; padding-left: .3rem; }
+.steps li::marker { font-weight: 700; font-variant-numeric: tabular-nums; }
+.who { border-collapse: collapse; font-size: 1.15rem; width: 100%; max-width: 1040px; border-top: 1px solid var(--ink); }
+.who th, .who td { text-align: left; padding: .9rem 1rem .9rem 0; border-bottom: 1px solid var(--line); }
+.who th { color: var(--ink-3); font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
 .who td:first-child { font-weight: 600; }
+@media (max-width: 800px) { .big3 { grid-template-columns: 1fr; } .big3 > div + div { border-left: 0; padding-left: 0; } }

@@ -15,7 +15,7 @@ Agents that prepare each broker submission for an underwriter's decision, built 
 | Senior underwriter, CUO | Get referrals. See which way the analyst leans, and decide. |
 | Compliance lead | Pulls the decision record for any file: documents used (with SHA-256 fingerprints), corrections, agent runs with prompt and model versions, the recommendation, who decided and why. Checks the audit chain, runs the agent tests, sees who approved each change. |
 
-Switch between these people with the picker in the top right. Adding `?as=marcus` (or `priya`, `elena`, `robert`, `grace`) to any URL opens the desk as that person.
+Switch between these people with the "Signed in as" picker at the bottom of the sidebar. Adding `?as=marcus` (or `priya`, `elena`, `robert`, `grace`) to any URL opens the desk as that person.
 
 ## A five-minute walkthrough
 

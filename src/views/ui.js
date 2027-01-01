@@ -58,34 +58,45 @@ export const chip = (text, tone = "neutral", ic) => `<span class="chip chip-${to
 export const recChip = (rec) => (rec ? chip(REC[rec].label, REC[rec].tone, REC[rec].icon) : "");
 export const statusChip = (s) => chip(STATUS[s]?.label ?? s, STATUS[s]?.tone ?? "neutral");
 
-export function layout({ title, user, users, active, body, refresh, banner }) {
-  const nav = [
+export function layout({ title, user, users, active, body, refresh, banner, counts = {} }) {
+  const work = [
     ["queue", "/queue", "inbox", "Queue"],
     ["new", "/new", "upload", "New submission"],
+  ];
+  const oversight = [
     ["compliance", "/compliance", "shield-check", "Compliance"],
     ["policy", "/policy-system", "database", "Policy system"],
     ["about", "/about", "book-open", "How it works"],
   ];
+  const link = ([k, href, ic, label]) =>
+    `<a href="${href}" class="${active === k ? "on" : ""}"${active === k ? ' aria-current="page"' : ""}>${icon(ic)}${label}${counts[k] ? `<span class="count" title="${counts[k]} waiting on you">${counts[k]}</span>` : ""}</a>`;
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
 <title>${esc(title)} · Tarnfield Submission Desk</title>
 ${refresh ? `<meta http-equiv="refresh" content="${refresh}">` : ""}
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/static/styles.css">
 </head><body>
-<header class="top">
-  <a class="brand" href="/queue"><span class="mark">TC</span><span><strong>Submission Desk</strong><small>Tarnfield Commercial Insurance</small></span></a>
-  <nav>${nav.map(([k, href, ic, label]) => `<a href="${href}" class="${active === k ? "on" : ""}">${icon(ic)}${label}</a>`).join("")}</nav>
+<div class="shell">
+<aside class="side">
+  <a class="brand" href="/queue"><span class="mark">TC</span><span><strong>Submission Desk</strong><small>Tarnfield Commercial</small></span></a>
+  <nav class="nav-group" aria-label="Work"><div class="nav-label">Work</div>${work.map(link).join("")}</nav>
+  <nav class="nav-group" aria-label="Oversight"><div class="nav-label">Oversight</div>${oversight.map(link).join("")}</nav>
   <form class="who" method="post" action="/login">
-    ${icon("user-round")}
-    <select name="user" onchange="this.form.submit()" aria-label="Signed in as">
+    <label for="who">${icon("user-round")}Signed in as</label>
+    <select id="who" name="user" onchange="this.form.submit()">
       ${users.map((u) => `<option value="${u.id}" ${u.id === user.id ? "selected" : ""}>${esc(u.name)} · ${esc(u.title)}</option>`).join("")}
     </select>
   </form>
-</header>
-${banner ? `<div class="banner">${banner}</div>` : ""}
+</aside>
+<div class="content">
+${banner ? `<div class="banner">${icon("triangle-alert")}${banner}</div>` : ""}
 <main>${body}</main>
-<footer class="foot">Demo build for a fictional client. Sample data only. Agents run on Claude; every decision is made by a person.</footer>
+<footer class="foot"><span>Demo build for a fictional client. Sample data only.</span><span>Agents run on Claude. Every decision is made by a person.</span></footer>
+</div>
+</div>
 <script src="/static/app.js"></script>
 </body></html>`;
 }
