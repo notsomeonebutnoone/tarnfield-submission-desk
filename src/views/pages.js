@@ -270,7 +270,7 @@ export function submissionPage({ sub, user, can, events }) {
   <section class="subhead">
     <div>
       <h1>${esc(x?.insured?.name ?? sub.email.subject)}</h1>
-      <div class="meta">${esc(sub.ref)} · ${esc(x?.insured?.description_of_operations ?? "")}</div>
+      <div class="meta">${esc([sub.ref, x?.insured?.description_of_operations].filter(Boolean).join(" · "))}</div>
       <div class="chips">${statusChip(sub.status)} ${recChip(sub.analysis?.recommendation)} ${ev ? chip(ev.authority.label, "neutral", "scale") : ""} ${ev ? chip(ev.appetite === "in" ? "In appetite" : ev.appetite === "out" ? "Out of appetite" : "Guide exception", ev.appetite === "in" ? "good" : ev.appetite === "out" ? "bad" : "warn") : ""}</div>
     </div>
     <dl class="facts">
