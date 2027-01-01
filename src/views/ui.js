@@ -3,10 +3,21 @@
 import fs from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
+import crypto from "node:crypto";
 
 const require = createRequire(import.meta.url);
 const ICON_DIR = path.join(path.dirname(require.resolve("lucide-static/package.json")), "icons");
 const iconCache = new Map();
+
+// Static files get a content hash in their URL, so a redeploy never serves a stale stylesheet.
+const assetVersions = new Map();
+export function asset(name) {
+  if (!assetVersions.has(name)) {
+    const buf = fs.readFileSync(path.resolve("public", name));
+    assetVersions.set(name, crypto.createHash("sha256").update(buf).digest("hex").slice(0, 10));
+  }
+  return `/static/${name}?v=${assetVersions.get(name)}`;
+}
 
 // Icons come from the Lucide icon set (lucide-static), not hand-drawn.
 export function icon(name, cls = "") {
@@ -77,7 +88,7 @@ export function layout({ title, user, users, active, body, refresh, banner, coun
 ${refresh ? `<meta http-equiv="refresh" content="${refresh}">` : ""}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/static/styles.css">
+<link rel="stylesheet" href="${asset("styles.css")}">
 </head><body>
 <div class="shell">
 <aside class="side">
@@ -97,6 +108,6 @@ ${banner ? `<div class="banner">${icon("triangle-alert")}${banner}</div>` : ""}
 <footer class="foot"><span>Demo build for a fictional client. Sample data only.</span><span>Agents run on Claude. Every decision is made by a person.</span></footer>
 </div>
 </div>
-<script src="/static/app.js"></script>
+<script src="${asset("app.js")}"></script>
 </body></html>`;
 }
