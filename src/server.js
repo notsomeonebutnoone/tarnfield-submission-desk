@@ -45,7 +45,9 @@ app.use((req, res, next) => {
 
 function render(req, res, { title, active, body, refresh }) {
   const banner = llmConfigured() ? null : "No Anthropic API key is set, so the agents can't run. Set ANTHROPIC_API_KEY and restart.";
-  res.type("html").send(layout({ title, user: currentUser(req), users: flow.users, active, body, refresh, banner }));
+  const user = currentUser(req);
+  const counts = { queue: store.listSubmissions().filter((s) => pages.waitingOnUser(s, user)).length };
+  res.type("html").send(layout({ title, user, users: flow.users, active, body, refresh, banner, counts }));
 }
 
 const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
