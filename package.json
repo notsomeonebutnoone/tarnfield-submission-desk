@@ -8,7 +8,7 @@
     "samples": "node scripts/make-samples.js",
     "test": "node --test test/*.test.js",
     "eval": "node src/evals.js",
-    "demo:offline": "DATA_DIR=var-offline node scripts/offline-demo.js"
+    "demo": "DEMO_MODE=1 DATA_DIR=var-demo node src/server.js"
   },
   "license": "MIT",
   "dependencies": {

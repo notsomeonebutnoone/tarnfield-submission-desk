@@ -1,25 +1,22 @@
 # One-click deploy on Render: New > Blueprint > pick this repo.
-# The disk keeps submissions and the audit log across restarts (Starter plan).
+# Free plan, demo mode: no API key and no paid disk needed. Agent output comes from the
+# built-in stand-in (src/demo.js) and the sample inbox reloads on every restart.
+# For live agents: set ANTHROPIC_API_KEY, remove DEMO_MODE, and for data that survives
+# restarts move to a paid plan with a disk (see the README).
 services:
   - type: web
     name: tarnfield-submission-desk
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: npm ci --omit=dev
     startCommand: npm start
     healthCheckPath: /healthz
     envVars:
-      - key: ANTHROPIC_API_KEY
-        sync: false
-      - key: BASIC_AUTH
-        sync: false
+      - key: DEMO_MODE
+        value: "1"
       - key: DATA_DIR
-        value: /var/data
+        value: ./var
       - key: NODE_VERSION
         value: "22"
       - key: REPO_URL
         value: https://github.com/notsomeonebutnoone/tarnfield-submission-desk
-    disk:
-      name: desk-data
-      mountPath: /var/data
-      sizeGB: 1
