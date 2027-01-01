@@ -14,12 +14,12 @@ import { runAnalyst, PROMPT_VERSION as ANALYST_V } from "./agents/analyst.js";
 import { runBrokerEmail, PROMPT_VERSION as BROKER_V } from "./agents/brokerRequest.js";
 import { evaluate, priority, guide, roleLabel } from "./rules/appetite.js";
 import { createRecord, recordDecision } from "./policySystem.js";
-import { llmConfigured, MODEL } from "./llm.js";
+import { llmConfigured, isDemo, MODEL } from "./llm.js";
 
 export const users = JSON.parse(fs.readFileSync(new URL("../data/users.json", import.meta.url)));
 export const userById = (id) => users.find((u) => u.id === id);
 
-export const versions = () => ({ intake: INTAKE_V, analyst: ANALYST_V, broker_email: BROKER_V, appetite_guide: guide.version, model: MODEL });
+export const versions = () => ({ intake: INTAKE_V, analyst: ANALYST_V, broker_email: BROKER_V, appetite_guide: guide.version, model: isDemo() ? "demo-stand-in" : MODEL });
 
 const SYSTEM = { type: "system", id: "inbox", name: "Shared submissions inbox", role: "system" };
 const agentActor = (name) => ({ type: "agent", id: name, name: `${name} agent`, role: "agent" });

@@ -46,7 +46,7 @@ export function queuePage({ subs, user, metrics }) {
   return `
   <section class="metrics">
     <div><span>${metrics.last30Days}</span><label>Submissions, last 30 days</label></div>
-    <div><span>${metrics.prepared}</span><label>Prepared by agents</label></div>
+    <div><span>${metrics.prepared}</span><label>${metrics.demo ? "Prepared in demo mode" : "Prepared by agents"}</label></div>
     <div><span>${metrics.medianFirstResponse}</span><label>Median first response</label><small>Today: 3 working days</small></div>
     <div><span>${metrics.completeOnArrival}</span><label>Complete on arrival</label></div>
     <div><span>${metrics.overrideRate}</span><label>Decisions differing from agents</label></div>
@@ -318,7 +318,7 @@ export function auditPage({ sub, events, chain }) {
   </section>`;
 }
 
-export function compliancePage({ chain, versions, changelog, evalRuns, evalState, outbox, stats, subs }) {
+export function compliancePage({ demo = false, chain, versions, changelog, evalRuns, evalState, outbox, stats, subs }) {
   const latest = evalRuns[0];
   return `
   <h1>Compliance</h1>
@@ -331,8 +331,9 @@ export function compliancePage({ chain, versions, changelog, evalRuns, evalState
   </section>
   <section class="card">
     <div class="card-head"><h2>${icon("list-checks")}Agent tests</h2>
-      <form method="post" action="/compliance/evals"><button class="btn" ${evalState.running ? "disabled" : ""}>${evalState.running ? `${icon("loader-circle", "spin")}Running ${evalState.done}/${evalState.total}` : `${icon("refresh-cw")}Run the tests`}</button></form></div>
+      <form method="post" action="/compliance/evals"><button class="btn" ${evalState.running || demo ? "disabled" : ""} ${demo ? 'title="Needs an Anthropic API key"' : ""}>${evalState.running ? `${icon("loader-circle", "spin")}Running ${evalState.done}/${evalState.total}` : `${icon("refresh-cw")}Run the tests`}</button></form></div>
     <p class="sub">Eight labelled submissions run through the real agents. Each must get the right recommendation, authority, missing items and total insured value. A prompt or guide change ships only when these pass and it is approved below.</p>
+    ${demo ? `<div class="callout neutral">${icon("info")}<div>This site runs in demo mode, so the tests are switched off: run against the built-in stand-in they would pass by construction and prove nothing. Set an Anthropic API key and they run against the real agents; locally, <code>npm run eval</code> does the same.</div></div>` : ""}
     ${latest ? `<table class="dense"><thead><tr><th>Case</th><th>Expected</th><th>Agents said</th><th>Authority</th><th>TIV</th><th>Missing</th><th></th></tr></thead><tbody>${latest.results.map((r) => `<tr><td>${esc(r.insured)}</td><td>${recChip(r.expected.recommendation)}</td><td>${r.got ? recChip(r.got.recommendation) : esc(r.error)}</td><td>${r.checks.authority ? "✓" : "✗"}</td><td>${r.checks.tiv ? "✓" : "✗"}</td><td>${r.checks.missing ? "✓" : "✗"}</td><td>${r.pass ? chip("Pass", "good") : chip("Fail", "bad")}</td></tr>`).join("")}</tbody></table><p class="sub">Versions tested: ${esc(Object.entries(latest.versions).map(([k, v]) => `${k} ${v}`).join(" · "))}</p>` : ""}
   </section>
   <section class="card">
@@ -399,7 +400,7 @@ export function deckPage({ metrics }) {
     `<h2>Who does what</h2><table class="who"><tr><th></th><th>Agents</th><th>People</th></tr><tr><td>Reading and keying</td><td>Extract every field with evidence</td><td>Assistant checks and corrects</td></tr><tr><td>Appetite and authority</td><td>Rules flag every exception</td><td>Authority limits enforced in the product</td></tr><tr><td>Recommendation</td><td>Brief, reasons, terms to consider</td><td>Underwriter decides, with a written reason</td></tr><tr><td>Broker reply</td><td>Draft</td><td>Assistant edits and sends</td></tr></table>`,
     `<h2>For compliance</h2><ul class="list"><li>Every step is an audit event, hash-chained so nothing can be changed afterwards without showing.</li><li>For any file: the documents used (with fingerprints), every correction, the recommendation, who decided, why, and under which agent and guide versions.</li><li>Agents are tested against labelled submissions before any change ships, and each change records who approved it.</li><li>A decision that differs from the agent needs its own reason, so overrides are visible and reviewable.</li></ul>`,
     `<h2>What it's worth</h2><div class="big3"><div><b>~740 h</b><span>assistant time back a month (45 min to ~8 min per file)</span></div><div><b>Same day</b><span>first response for complete files; minutes for out-of-appetite declines</span></div><div><b>~$0.15</b><span>agent cost per submission</span></div></div><p class="note">Assumptions: 1,200 files a month; 9 assistants; win rate on quotes rises from 1 in 4 as responses get faster. Each is listed in the README for Tarnfield to replace with their own numbers.</p>`,
-    `<h2>Pilot plan</h2><ol class="steps"><li><b>Week 1:</b> load the real appetite guide and the policy system's field list; run the test set on 200 past submissions.</li><li><b>Weeks 2 to 4:</b> two assistants and three underwriters use it beside the current process. Measure time per file and accuracy.</li><li><b>Week 5:</b> compliance review of the audit records, then roll out to all nine assistants and fourteen underwriters.</li></ol><p class="note">Live now: ${metrics.prepared} submissions prepared by the agents in this demo.</p>`,
+    `<h2>Pilot plan</h2><ol class="steps"><li><b>Week 1:</b> load the real appetite guide and the policy system's field list; run the test set on 200 past submissions.</li><li><b>Weeks 2 to 4:</b> two assistants and three underwriters use it beside the current process. Measure time per file and accuracy.</li><li><b>Week 5:</b> compliance review of the audit records, then roll out to all nine assistants and fourteen underwriters.</li></ol><p class="note">${metrics.demo ? `This link runs in demo mode: ${metrics.prepared} sample submissions prepared by the stand-in, no API key needed.` : `Live now: ${metrics.prepared} submissions prepared by the agents in this demo.`}</p>`,
   ];
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Submission Desk · Tarnfield</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="${asset("deck.css")}"></head>

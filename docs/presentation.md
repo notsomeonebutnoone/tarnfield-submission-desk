@@ -2,6 +2,8 @@
 
 Audience: Chief Underwriting Officer, Compliance lead, two underwriters. Slides are at `/present` in the running app; the demo is the live desk.
 
+The deployed link runs in demo mode (no API key), so say so once, at the start of the first demo section: "This link runs in demo mode: the agent text comes from a stand-in that reads the sample answer key, so you can click through it for free. The rules, authority limits, decisions and audit record are the real code, and with an API key the same screens call Claude." Reviewers will see the banner anyway, and saying it first keeps it honest.
+
 ## 0:00 Opening (slide 1, 30s)
 
 Brokers send you about 1,200 submissions a month and send the same ones to other carriers. Today the first answer takes three working days. I built a desk where agents prepare every submission the minute it arrives and your people make every decision. I'll show you what it does for an assistant, for an underwriter and for compliance.
@@ -40,7 +42,7 @@ Switch to Grace.
 
 - Open the Harbor Ridge record: documents with fingerprints, corrections, each agent run with prompt and model versions, the recommendation, who decided at each step and why.
 - The audit chain is verified. Every event carries the hash of the one before, so a changed record shows.
-- Agent tests: eight labelled submissions, run through the real agents. The change log shows what changed and who approved it. That answers how agents are tested, who approves changes and how a decision is explained.
+- Agent tests: eight labelled submissions that run through the real agents with an API key. In demo mode the button is off, because testing the stand-in would prove nothing. The change log shows what changed and who approved it. That answers how agents are tested, who approves changes and how a decision is explained.
 
 ## 8:30 Value and pilot (slides 6 and 7, 30s)
 
@@ -49,5 +51,6 @@ About 740 assistant hours a month back, same-day first responses on complete fil
 ## Recording checklist
 
 - Run on the deployed link so the URLs match the submission.
-- Reset to the samples before recording if you've clicked around: stop the app, delete the data folder, start again, and wait for the eight files to finish (about four minutes).
+- Reset to the samples before recording if you've clicked around. On Render's free plan a restart does it (Manual Deploy > Restart service), and in demo mode the eight files are ready within seconds.
+- If the link has been idle, open it a minute before recording: the free plan sleeps and takes about a minute to wake.
 - Keep it under ten minutes. The demo sections are the part to protect if you need to cut.

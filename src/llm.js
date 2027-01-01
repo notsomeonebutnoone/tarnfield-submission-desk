@@ -22,8 +22,18 @@ export class AgentError extends Error {
 
 // Tests swap this out for a scripted fake; production uses callClaude.
 let impl = callClaude;
-export function setLLM(fn) {
+let demo = false;
+export function setLLM(fn, opts = {}) {
   impl = fn ?? callClaude;
+  demo = Boolean(opts.demo);
+}
+
+// Demo mode: no API key, or DEMO_MODE=1. The server then swaps in src/demo.js.
+export function demoRequested() {
+  return process.env.DEMO_MODE === "1" || !(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
+}
+export function isDemo() {
+  return demo;
 }
 
 export function llmConfigured() {

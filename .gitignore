@@ -4,3 +4,4 @@ var-offline/
 evals/results/
 .env
 *.log
+var-demo/

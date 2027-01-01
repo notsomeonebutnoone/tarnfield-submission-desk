@@ -6,7 +6,10 @@ import * as store from "./store.js";
 import * as flow from "./pipeline.js";
 import { layout } from "./views/ui.js";
 import * as pages from "./views/pages.js";
-import { llmConfigured } from "./llm.js";
+import { llmConfigured, demoRequested, isDemo, setLLM } from "./llm.js";
+import { demoLLM } from "./demo.js";
+
+if (demoRequested()) setLLM(demoLLM, { demo: true });
 import { runEvals } from "./evals.js";
 import { getPolicyRecord, listPolicyRecords, putPolicyRecord } from "./store.js";
 
@@ -44,7 +47,9 @@ app.use((req, res, next) => {
 });
 
 function render(req, res, { title, active, body, refresh }) {
-  const banner = llmConfigured() ? null : "No Anthropic API key is set, so the agents can't run. Set ANTHROPIC_API_KEY and restart.";
+  const banner = isDemo()
+    ? "Demo mode: agent output on this site comes from a built-in stand-in that reads the sample answer key, not from a live model. Rules, authority, decisions and the audit record are the real code. Set ANTHROPIC_API_KEY to run the real agents."
+    : llmConfigured() ? null : "No Anthropic API key is set, so the agents can't run. Set ANTHROPIC_API_KEY and restart.";
   const user = currentUser(req);
   const counts = { queue: store.listSubmissions().filter((s) => pages.waitingOnUser(s, user)).length };
   res.type("html").send(layout({ title, user, users: flow.users, active, body, refresh, banner, counts }));
@@ -62,6 +67,7 @@ function metrics(subs) {
   return {
     last30Days: subs.filter((s) => Date.parse(s.received_at) >= since).length,
     prepared: subs.filter((s) => s.analysis).length,
+    demo: isDemo(),
     medianFirstResponse: median == null ? "—" : median < 24 ? `${median.toFixed(1)}h` : `${(median / 24).toFixed(1)}d`,
     completeOnArrival: evaluated.length ? `${Math.round((100 * evaluated.filter((s) => s.complete_on_arrival).length) / evaluated.length)}%` : "—",
     overrideRate: decisions.length ? `${decisions.filter((d) => !d.agrees_with_recommendation).length} of ${decisions.length}` : "—",
@@ -69,7 +75,7 @@ function metrics(subs) {
 }
 
 app.get("/", (req, res) => res.redirect("/queue"));
-app.get("/healthz", (req, res) => res.json({ ok: true, agents: llmConfigured() }));
+app.get("/healthz", (req, res) => res.json({ ok: true, agents: llmConfigured(), demo: isDemo() }));
 
 app.post("/login", (req, res) => {
   const u = flow.userById(req.body.user) ?? flow.users[0];
@@ -164,11 +170,11 @@ app.get("/compliance", (req, res) => {
     title: "Compliance",
     active: "compliance",
     refresh: evalState.running ? 10 : null,
-    body: pages.compliancePage({ chain: store.verifyChain(), versions: flow.versions(), changelog, evalRuns: store.listEvalRuns(), evalState, outbox: store.listOutbox(), stats: { decisions: decisions.length, overrides: decisions.filter((d) => !d.agrees_with_recommendation).length }, subs }),
+    body: pages.compliancePage({ demo: isDemo(), chain: store.verifyChain(), versions: flow.versions(), changelog, evalRuns: store.listEvalRuns(), evalState, outbox: store.listOutbox(), stats: { decisions: decisions.length, overrides: decisions.filter((d) => !d.agrees_with_recommendation).length }, subs }),
   });
 });
 app.post("/compliance/evals", (req, res) => {
-  if (!evalState.running && llmConfigured()) {
+  if (!evalState.running && llmConfigured() && !isDemo()) {
     Object.assign(evalState, { running: true, done: 0, total: 0 });
     runEvals({ onProgress: (d, t) => Object.assign(evalState, { done: d, total: t }) })
       .then((r) => store.addEvalRun(r))
@@ -201,6 +207,6 @@ app.use((err, req, res, next) => {
 
 const PORT = Number(process.env.PORT || 3000);
 app.listen(PORT, () => {
-  console.log(`Submission Desk on http://localhost:${PORT} (agents ${llmConfigured() ? "on" : "off: set ANTHROPIC_API_KEY"})`);
+  console.log(`Submission Desk on http://localhost:${PORT} (agents ${isDemo() ? "in demo mode" : llmConfigured() ? "on" : "off: set ANTHROPIC_API_KEY"})`);
   flow.seedIfEmpty().then((seeded) => seeded || flow.resumeStuck());
 });
