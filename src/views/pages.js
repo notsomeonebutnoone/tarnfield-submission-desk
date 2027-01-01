@@ -1,4 +1,4 @@
-import { esc, money, moneyShort, date, dateTime, ago, icon, chip, recChip, statusChip, REC, STATUS } from "./ui.js";
+import { asset, esc, money, moneyShort, date, dateTime, ago, icon, chip, recChip, statusChip, REC, STATUS } from "./ui.js";
 import { locationTiv, roleLabel, guide } from "../rules/appetite.js";
 import { recommendationFor } from "../pipeline.js";
 
@@ -402,7 +402,7 @@ export function deckPage({ metrics }) {
     `<h2>Pilot plan</h2><ol class="steps"><li><b>Week 1:</b> load the real appetite guide and the policy system's field list; run the test set on 200 past submissions.</li><li><b>Weeks 2 to 4:</b> two assistants and three underwriters use it beside the current process. Measure time per file and accuracy.</li><li><b>Week 5:</b> compliance review of the audit records, then roll out to all nine assistants and fourteen underwriters.</li></ol><p class="note">Live now: ${metrics.prepared} submissions prepared by the agents in this demo.</p>`,
   ];
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Submission Desk · Tarnfield</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/static/deck.css"></head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="${asset("deck.css")}"></head>
 <body>${slides.map((s, i) => `<section class="slide" id="s${i + 1}"><div>${s}</div><footer>Tarnfield Submission Desk · ${i + 1}/${slides.length}</footer></section>`).join("")}
 <script>const s=[...document.querySelectorAll('.slide')];let i=0;const go=n=>{i=Math.max(0,Math.min(s.length-1,n));s[i].scrollIntoView({behavior:'smooth'})};addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key)){e.preventDefault();go(i+1)}if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(i-1)}});</script></body></html>`;
 }
