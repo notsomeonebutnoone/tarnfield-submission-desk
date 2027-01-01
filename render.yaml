@@ -17,6 +17,8 @@ services:
         value: /var/data
       - key: NODE_VERSION
         value: "22"
+      - key: REPO_URL
+        value: https://github.com/notsomeonebutnoone/tarnfield-submission-desk
     disk:
       name: desk-data
       mountPath: /var/data

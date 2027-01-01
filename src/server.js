@@ -52,13 +52,13 @@ const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).cat
 const back = (req, res, fallback = "/queue") => res.redirect(303, req.get("referer") || fallback);
 
 function metrics(subs) {
-  const month = new Date().toISOString().slice(0, 7);
+  const since = Date.now() - 30 * 24 * 3600 * 1000;
   const responses = subs.filter((s) => s.first_response_at).map((s) => (Date.parse(s.first_response_at) - Date.parse(s.received_at)) / 3600000).sort((a, b) => a - b);
   const median = responses.length ? responses[Math.floor((responses.length - 1) / 2)] : null;
   const evaluated = subs.filter((s) => s.complete_on_arrival !== undefined);
   const decisions = subs.flatMap((s) => s.decisions);
   return {
-    thisMonth: subs.filter((s) => s.received_at.startsWith(month)).length,
+    last30Days: subs.filter((s) => Date.parse(s.received_at) >= since).length,
     prepared: subs.filter((s) => s.analysis).length,
     medianFirstResponse: median == null ? "—" : median < 24 ? `${median.toFixed(1)}h` : `${(median / 24).toFixed(1)}d`,
     completeOnArrival: evaluated.length ? `${Math.round((100 * evaluated.filter((s) => s.complete_on_arrival).length) / evaluated.length)}%` : "—",
