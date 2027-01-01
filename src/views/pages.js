@@ -45,7 +45,7 @@ export function queuePage({ subs, user, metrics }) {
   const q = ROLE_QUEUE[user.role];
   return `
   <section class="metrics">
-    <div><span>${metrics.thisMonth}</span><label>Submissions this month</label></div>
+    <div><span>${metrics.last30Days}</span><label>Submissions, last 30 days</label></div>
     <div><span>${metrics.prepared}</span><label>Prepared by agents</label></div>
     <div><span>${metrics.medianFirstResponse}</span><label>Median first response</label><small>Today: 3 working days</small></div>
     <div><span>${metrics.completeOnArrival}</span><label>Complete on arrival</label></div>

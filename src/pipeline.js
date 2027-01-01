@@ -384,6 +384,12 @@ export async function seedIfEmpty() {
   return true;
 }
 
+// On restart, pick up files the agents never finished, including ones whose intake failed
+// (for example because the API key had no credit at the time).
 export function resumeStuck() {
-  for (const s of store.listSubmissions()) if (s.status === "processing" || s.status === "waiting_for_agents") process_(s.id).catch(() => {});
+  for (const s of store.listSubmissions()) {
+    const unfinished = s.status === "processing" || s.status === "waiting_for_agents";
+    const intakeFailed = s.status === "error" && !s.extraction;
+    if (unfinished || intakeFailed) process_(s.id).catch(() => {});
+  }
 }
